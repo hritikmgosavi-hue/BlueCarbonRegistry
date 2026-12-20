@@ -1,0 +1,751 @@
+
+/* ==========================================
+   CARBON CALCULATIONS PAGE
+========================================== */
+
+.carbon-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  padding-bottom: 30px;
+}
+
+.carbon-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.carbon-page-header h1 {
+  margin-bottom: 7px;
+}
+
+.carbon-page-header p {
+  margin: 0;
+  color: var(--text-secondary, #64748b);
+}
+
+.carbon-header-icon {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  color: #087f5b;
+  background: #e5f5ee;
+}
+
+/* ==========================================
+   INFORMATION BANNER
+========================================== */
+
+.carbon-info-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 17px 19px;
+  border: 1px solid #b9d9f5;
+  border-radius: 12px;
+  background: #eff7ff;
+  color: #24557b;
+}
+
+.carbon-info-banner > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.carbon-info-banner strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #17476f;
+}
+
+.carbon-info-banner p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   COMMON SECTION HEADINGS
+========================================== */
+
+.carbon-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.carbon-heading-icon {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #e8f5ee;
+  color: #087f5b;
+}
+
+.carbon-section-heading h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary, #172b24);
+}
+
+.carbon-section-heading p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary, #64748b);
+}
+
+/* ==========================================
+   PROJECT SELECTION
+========================================== */
+
+.carbon-project-card,
+.carbon-calculator-card,
+.carbon-result-card,
+.carbon-history-card {
+  padding: 24px;
+}
+
+.carbon-project-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) repeat(2, minmax(150px, 1fr));
+  gap: 17px;
+  align-items: end;
+}
+
+.carbon-project-grid .form-group {
+  margin-bottom: 0;
+}
+
+.carbon-project-detail {
+  min-height: 69px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 15px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 10px;
+  background: var(--background-secondary, #f8fafc);
+}
+
+.carbon-project-detail span {
+  font-size: 12px;
+  color: var(--text-secondary, #64748b);
+}
+
+.carbon-project-detail strong {
+  font-size: 15px;
+  color: var(--text-primary, #172b24);
+}
+
+.carbon-empty-project {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 17px;
+  padding: 13px;
+  border-radius: 9px;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 13px;
+}
+
+/* ==========================================
+   CALCULATION TYPE CARDS
+========================================== */
+
+.carbon-type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 26px;
+}
+
+.carbon-type-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 155px;
+  padding: 17px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 12px;
+  background: var(--card-background, #fff);
+  color: var(--text-primary, #172b24);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.carbon-type-option:hover:not(:disabled) {
+  border-color: #5ba98a;
+  background: #f7fcf9;
+}
+
+.carbon-type-option.active {
+  border: 2px solid #16865e;
+  padding: 16px;
+  background: #f0faf4;
+  box-shadow: 0 2px 8px rgba(22, 134, 94, 0.08);
+}
+
+.carbon-type-option > svg {
+  color: #16865e;
+}
+
+.carbon-type-option strong {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.carbon-type-option span {
+  color: var(--text-secondary, #64748b);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.carbon-type-option:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   CALCULATION INPUTS
+========================================== */
+
+.carbon-input-section {
+  padding-top: 22px;
+  border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.carbon-input-section h3 {
+  margin: 0 0 19px;
+  color: var(--text-primary, #172b24);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.carbon-input-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.carbon-input-grid .form-group {
+  margin-bottom: 0;
+}
+
+.carbon-input-grid .form-group small {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-secondary, #64748b);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.carbon-form-note {
+  margin: -8px 0 18px;
+  color: var(--text-secondary, #64748b);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   SUBMIT BUTTON
+========================================== */
+
+.carbon-submit-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 26px;
+  padding-top: 21px;
+  border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.carbon-submit-button {
+  min-height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 21px;
+  border: none;
+  border-radius: 9px;
+  background: #087f5b;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.carbon-submit-button:hover:not(:disabled) {
+  background: #066849;
+  transform: translateY(-1px);
+}
+
+.carbon-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   RESULT SECTION
+========================================== */
+
+.carbon-result-card {
+  border: 1px solid #b7dfc9;
+}
+
+.carbon-result-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.carbon-result-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 9px;
+  color: #087f5b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.carbon-result-heading h2 {
+  margin: 0 0 5px;
+  color: var(--text-primary, #172b24);
+  font-size: 19px;
+}
+
+.carbon-result-heading p {
+  margin: 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 13px;
+}
+
+.carbon-estimate-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: #fff5dc;
+  color: #8a5b08;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.carbon-result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.carbon-result-item {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 83px;
+  padding: 15px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 10px;
+  background: var(--background-secondary, #f8fafc);
+}
+
+.carbon-result-item span {
+  color: var(--text-secondary, #64748b);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.carbon-result-item strong {
+  color: var(--text-primary, #172b24);
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.carbon-result-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 19px;
+  padding: 13px;
+  border-radius: 9px;
+  background: #eff7ff;
+  color: #24557b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.carbon-result-disclaimer svg {
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   HISTORY
+========================================== */
+
+.carbon-history-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.carbon-refresh-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 8px;
+  background: var(--card-background, #fff);
+  color: var(--text-primary, #172b24);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.carbon-refresh-button:hover:not(:disabled) {
+  background: var(--background-secondary, #f8fafc);
+}
+
+.carbon-refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.carbon-history-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.carbon-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.carbon-history-table th,
+.carbon-history-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.carbon-history-table th {
+  background: var(--background-secondary, #f8fafc);
+  color: var(--text-secondary, #64748b);
+  font-weight: 700;
+}
+
+.carbon-history-table td {
+  color: var(--text-primary, #172b24);
+}
+
+.carbon-history-table tbody tr:hover {
+  background: var(--background-secondary, #f8fafc);
+}
+
+.carbon-history-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #fff5dc;
+  color: #8a5b08;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.carbon-history-loading,
+.carbon-history-empty {
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-secondary, #64748b);
+  text-align: center;
+  font-size: 13px;
+}
+
+.carbon-history-empty svg {
+  color: #94a3b8;
+}
+
+.carbon-history-empty strong {
+  color: var(--text-primary, #172b24);
+  font-size: 14px;
+}
+
+.carbon-history-empty span {
+  font-size: 12px;
+}
+
+.carbon-history-limit {
+  margin: 14px 0 0;
+  color: var(--text-secondary, #64748b);
+  font-size: 11px;
+}
+
+/* ==========================================
+   SCIENTIFIC DISCLAIMER
+========================================== */
+
+.carbon-scientific-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 17px;
+  border: 1px solid #f0d5a7;
+  border-radius: 11px;
+  background: #fffaf0;
+  color: #80531b;
+}
+
+.carbon-scientific-note > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.carbon-scientific-note strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #704612;
+  font-size: 13px;
+}
+
+.carbon-scientific-note p {
+  margin: 0;
+  color: #80531b;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+.carbon-spin {
+  animation: carbon-spin 1s linear infinite;
+}
+
+@keyframes carbon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1050px) {
+  .carbon-project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .carbon-type-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .carbon-type-option {
+    min-height: auto;
+  }
+
+  .carbon-result-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .carbon-page {
+    gap: 16px;
+  }
+
+  .carbon-project-card,
+  .carbon-calculator-card,
+  .carbon-result-card,
+  .carbon-history-card {
+    padding: 17px;
+  }
+
+  .carbon-page-header {
+    align-items: flex-start;
+  }
+
+  .carbon-header-icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+  }
+
+  .carbon-project-grid,
+  .carbon-input-grid,
+  .carbon-result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .carbon-section-heading {
+    align-items: flex-start;
+  }
+
+  .carbon-section-heading h2 {
+    font-size: 16px;
+  }
+
+  .carbon-history-heading {
+    flex-direction: column;
+  }
+
+  .carbon-refresh-button {
+    align-self: flex-start;
+  }
+
+  .carbon-submit-row {
+    justify-content: stretch;
+  }
+
+  .carbon-submit-button {
+    width: 100%;
+  }
+
+  .carbon-result-heading {
+    flex-direction: column;
+  }
+}
+
+
+/* ==========================================
+   EXPANDABLE HISTORY DETAILS
+========================================== */
+
+.carbon-history-details-button {
+  padding: 7px 11px;
+  border: 1px solid #16865e;
+  border-radius: 7px;
+  background: #f0faf4;
+  color: #087f5b;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.carbon-history-details-button:hover {
+  background: #dff4e7;
+}
+
+.carbon-history-expanded-row > td {
+  padding: 0 !important;
+  white-space: normal !important;
+  background: #f8fafc;
+}
+
+.carbon-history-expanded {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+  padding: 22px;
+  border-top: 1px solid #dbe5df;
+  border-bottom: 1px solid #dbe5df;
+}
+
+.carbon-history-detail-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 15px;
+  color: #087f5b;
+  font-size: 15px;
+}
+
+.carbon-history-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.carbon-history-detail-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.carbon-history-detail-grid span {
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.carbon-history-detail-grid strong {
+  color: #172b24;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.carbon-history-detail-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #eff7ff;
+  color: #24557b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.carbon-history-detail-disclaimer svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 850px) {
+  .carbon-history-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .carbon-history-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .carbon-history-expanded {
+    padding: 15px;
+  }
+}
