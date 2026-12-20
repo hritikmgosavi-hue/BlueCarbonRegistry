@@ -5,7 +5,6 @@ from django.conf import settings
 # MongoDB client configured for replica set transactions
 client = MongoClient(
     settings.MONGODB_URI,
-    replicaSet="rs0",
     serverSelectionTimeoutMS=5000,
     retryWrites=True,
 )

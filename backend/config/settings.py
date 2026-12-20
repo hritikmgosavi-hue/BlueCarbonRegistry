@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 from datetime import timedelta
 from dotenv import load_dotenv
+from urllib.parse import parse_qs, unquote, urlparse
 
 
 # ==================================================
@@ -206,15 +207,44 @@ ASGI_APPLICATION = "config.asgi.application"
 # DATABASE CONFIGURATION
 # ==================================================
 
-# SQLite: Django authentication and admin tables.
-# MongoDB: Blue Carbon business data.
+# Django authentication and admin database.
+# Local development uses SQLite.
+# Hosted deployment uses Neon PostgreSQL through DATABASE_URL.
+# MongoDB continues to store Blue Carbon business data.
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+
+if DATABASE_URL:
+    parsed_database_url = urlparse(DATABASE_URL)
+
+    if parsed_database_url.scheme not in ("postgres", "postgresql"):
+        raise ValueError("DATABASE_URL must use PostgreSQL.")
+
+    if not parsed_database_url.hostname or not parsed_database_url.path.strip("/"):
+        raise ValueError("DATABASE_URL is missing its database host or name.")
+
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": unquote(parsed_database_url.path.lstrip("/")),
+            "USER": unquote(parsed_database_url.username or ""),
+            "PASSWORD": unquote(parsed_database_url.password or ""),
+            "HOST": parsed_database_url.hostname,
+            "PORT": str(parsed_database_url.port or 5432),
+            "CONN_MAX_AGE": 60,
+            "CONN_HEALTH_CHECKS": True,
+            "OPTIONS": {
+                "sslmode": "require",
+            },
+        }
     }
-}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 
 # ==================================================
