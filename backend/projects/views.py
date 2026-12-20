@@ -1,4 +1,5 @@
 
+import logging
 from datetime import datetime, timezone
 
 from bson import ObjectId
@@ -18,6 +19,7 @@ from notifications.views import create_notification
 from .serializers import ProjectSerializer
 
 
+logger = logging.getLogger(__name__)
 User = get_user_model()
 
 
@@ -192,6 +194,7 @@ def project_list(request):
             )
 
         except PyMongoError:
+            logger.exception("Failed to retrieve projects from MongoDB.")
             return Response(
                 serialize_error("Unable to retrieve projects."),
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
